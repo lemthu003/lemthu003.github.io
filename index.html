@@ -1,76 +1,111 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <title>Thu Le</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/style.css">
-  </head>
+---
+layout: default
+---
+<section class="intro">
+  <div class="intro-text">
+    <h1>Hi, I'm Thu.</h1>
 
-  <body>
-    <header class="site-header">
-      <nav class="navbar">
-        <a href="index.html" class="brand">Thu Le</a>
-        <div class="nav-links">
-          <a href="blog/index.html">Blog</a> 
-          <a href="projects.html">Projects</a>
-          <a href="experience.html">Experience</a>
-          <a href="cv.pdf">CV</a>
-        </div>
-      </nav>
-    </header>
+    <p>I am currently a machine learning engineer at TikTok, working on content quality
+      and interactions for the LIVE ecosystem. 
+    </p>
 
-    <main class="content">
-      <section class="intro">
-        <div class="intro-text">
-            <h1> Thu Le </h1>
-            <p>
-            I am an incoming machine learning engineer at TikTok. 
-            I'm originally from Dallas, TX, and I am currently based in the Bay Area.
-            </p>
+    <p>
+      I graduated from Stanford University with a BS and MS in Computer Science, with specializations
+      in HCI and AI. 
+    </p>
 
-            <p>
-            I previously worked at Inspirit AI as an instructor to teach coding and AI concepts to middle
-            and high school students. I also have experience doing research with several institutions, such 
-            as Stanford (CURIS, RSL) and UT Southwestern (STARS). 
-            </p>
 
-            <p>
-                I am graduating from Stanford in June 2026 with both a B.S. in Computer Science with a specialization in 
-                Human-Computer Interaction and a M.S. in Computer Science with
-                a specialization in artificial intelligence.  
-            </p>
-            <p>
-                I was a Jack Kent Cooke undergrduate scholar. I graduated from the School of Science and Engineering, Dallas TX. 
-            </p>
-            <p class="links">
-            <a href="https://github.com/">GitHub</a> ·
-            <a href="https://www.linkedin.com/">LinkedIn</a> ·
-            <a href="mailto:email@domain.com">Email</a>
-            </p>
-        </div>
+    <p class="links">
+      <a href="https://github.com/lemthu003">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/lemthu/">LinkedIn</a> ·
+      <a href="mailto:lemthu003@gmail.com">Email</a>
+    </p>
+  </div>
 
-        <div class="intro-photo">
-            <img src="images/me.jpeg" alt="Photo of Thu Le">
-        </div>
-      </section>
+  <div class="intro-photo">
+    <img src="images/profile.jpg" alt="Photo of Thu Le">
+  </div>
+</section>
 
-      <section>
-        <h3>Check out my latest thoughts and updates on my blog:</h3>
-        <p>
-          <strong>Project Title</strong><br>
-          Short one-line description of what you did.
-        </p>
+<section class="experience" id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li tabindex="0">
+      <span class="when" data-full="Jun 2021 – Aug 2022">2021 – 2022</span>
+      <h2>UT Southwestern Medical Center</h2>
+      <p class="role">Research Assistant · STARS</p>
+      <p>Computer vision and language models in radiology.</p>
+    </li>
 
-        <p>
-          <strong>Another Project</strong><br>
-          Short one-line description of what you did.
-        </p>
-      </section>
-    </main>
+    <li tabindex="0">
+      <span class="when" data-full="Sep 2022 – Jun 2026">2022 – 2026</span>
+      <h2>Stanford University</h2>
+      <p class="role">B.S. &amp; M.S. Computer Science</p>
+      <p>Met cool people, learned a lot.</p>
+    </li>
 
-    <footer class="site-footer">
-      <p>© 2025 Thu Le</p>
-    </footer>
-  </body>
-</html>
+    <li tabindex="0">
+      <span class="when" data-full="Apr 2023 – Sep 2024">2023 – 2024</span>
+      <h2>Stanford School of Medicine</h2>
+      <p class="role">Research Assistant · Cardiac MR Lab</p>
+      <p>Segmented cardiac diffusion tensor images, worked on two ISMRM abstracts.</p>
+    </li>
+
+    <li tabindex="0">
+      <span class="when" data-full="Jun – Sep 2024">2024</span>
+      <h2>Stanford HAI</h2>
+      <p class="role">Research Assistant · CURIS</p>
+      <p>Built an LLM tool to help review ethics statements as part of the HAI research grant application review</p>
+    </li>
+
+    <li tabindex="0">
+      <span class="when" data-full="Feb 2025 – Jun 2026">2025 – 2026</span>
+      <h2>Inspirit AI</h2>
+      <p class="role">AI Instructor</p>
+      <p>Taught AI and coding to 300+ middle and high school students.</p>
+    </li>
+
+    <li tabindex="0">
+      <span class="when" data-full="Jun 2026 – now">2026 – now</span>
+      <h2>TikTok</h2>
+      <p class="role">Machine Learning Engineer</p>
+      <p>Making TikTok LIVEs better by improving content quality and interactions.</p>
+    </li>
+  </ol>
+
+  <div class="timeline-detail" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>Recent writing</h2>
+  <ul class="blog-list">
+  {%- for post in site.posts limit: 3 %}
+  <li>
+    <a href="{{ post.url | relative_url }}"><span>{{ post.title }}</span></a>
+    <span class="date">{{ post.date | date: "%b %Y" }}</span>
+  </li>
+  {%- endfor %}
+  </ul>
+</section>
+
+<script>
+  // Show the hovered (or focused / tapped) timeline entry's details in the panel below.
+  const items = document.querySelectorAll('.timeline li');
+  const detail = document.querySelector('.timeline-detail');
+  const show = (li) => {
+    items.forEach((x) => x.classList.toggle('active', x === li));
+    const [role, desc] = li.querySelectorAll('p');
+    detail.innerHTML =
+      '<span class="when">' + li.querySelector('.when').dataset.full + '</span>' +
+      '<h3>' + li.querySelector('h2').innerHTML + '</h3>' +
+      '<p class="role">' + role.innerHTML + '</p>' +
+      '<p>' + desc.innerHTML + '</p>';
+  };
+  items.forEach((li) => {
+    li.addEventListener('mouseenter', () => show(li));
+    li.addEventListener('focus', () => show(li));
+    li.addEventListener('click', () => show(li));
+  });
+  // Start on the most recent entry so the panel is never empty.
+  show(items[items.length - 1]);
+</script>

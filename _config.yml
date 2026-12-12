@@ -1,0 +1,18 @@
+# Site settings. GitHub Pages builds this site with Jekyll on every push to main.
+title: Thu Le
+timezone: America/Los_Angeles
+markdown: kramdown
+
+# Every post uses the post layout unless it says otherwise.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

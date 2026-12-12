@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navbar">
+        <a href="{{ '/' | relative_url }}" class="brand">Thu Le</a>
+        <div class="nav-links">
+          <a href="{{ '/blog/' | relative_url }}">Blog</a>
+          <a href="{{ '/projects.html' | relative_url }}">Projects</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="content">
+{{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <p>© {{ 'now' | date: '%Y' }} Thu Le</p>
+    </footer>
+  </body>
+</html>

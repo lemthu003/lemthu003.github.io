@@ -1,137 +1,413 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap");
 
-
-body {
-  /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; */
-  font-family: "Montserrat", -apple-system, 'Arial';
-  margin: 0;
-  background: #fffcf6;
-  color: #111;
-  line-height: 1.8;
-  
+/* ---------- palette ---------- */
+:root {
+  --bg: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --accent: #b01c2e;
+  --accent-soft: #fbe8eb;
+  --col: 820px;
 }
 
+* { box-sizing: border-box; }
+
+::selection { background: var(--accent-soft); }
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.05rem;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- links ---------- */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- header / nav ---------- */
 .site-header {
-  border-bottom: 1px solid #e5e5e5;
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 32px 24px 0;
 }
 
 .navbar {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 16px 24px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+  gap: 8px 24px;
 }
 
 .brand {
-  font-weight: 600;
+  font-size: 1.1rem;
   text-decoration: none;
-  color: #111;
+}
+
+.brand::after {
+  content: ".";
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  font-size: 0.95rem;
 }
 
 .nav-links a {
-  margin-left: 24px;
+  color: var(--muted);
   text-decoration: none;
-  color: #555;
 }
 
-.nav-links a:hover {
-  color: #000;
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--accent);
 }
 
+/* ---------- main column ---------- */
 .content {
-  max-width: 900px;
-  margin: 48px auto;
+  max-width: var(--col);
+  margin: 56px auto;
   padding: 0 24px;
 }
 
 h1 {
-  font-size: 2rem;
-  margin-bottom: 8px;
+  font-size: 2.2rem;
+  margin: 0 0 16px;
 }
 
 h2 {
   font-size: 1.25rem;
-  margin-top: 40px;
-  margin-bottom: 12px;
+  margin: 48px 0 8px;
 }
 
-
-ul {
-  padding-left: 20px;
+h3 {
+  font-size: 1.1rem;
+  margin: 36px 0 8px;
 }
 
-.links a {
-  text-decoration: none;
-  color: #0066cc;
-}
+ul { padding-left: 1.2em; }
+li::marker { color: var(--muted); }
 
-.links a:hover {
-  text-decoration: underline;
-}
-
-.site-footer {
-  max-width: 900px;
-  margin: 80px auto 24px;
-  padding: 0 24px;
-  font-size: 0.9rem;
-  color: #777;
-}
-
-.intro {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.intro-text {
-  flex: 2;
-}
-
-.intro-photo {
-  flex: 1;
-  text-align: right; /* ensures image aligns to right edge of column */
-}
-
-.intro-photo img {
-  width: 100%;
-  max-width: 200px;
-  border-radius: 5px;
-}
-
-
-
-.blog-list {
-  list-style: none;
-  padding: 0;
-}
-
-.blog-list li {
-  margin-bottom: 20px;
-}
-
-.blog-list li a {
-  font-weight: 500;
-  text-decoration: none;
-  color: #0066cc;
-}
-
-.blog-list li a:hover {
-  text-decoration: underline;
-}
-
-.blog-list .date {
-  display: block;
-  color: #555;
-  font-size: 0.9rem;
-  margin-top: 4px;
-}
+strong { font-weight: 600; }
 
 hr {
   border: none;
   height: 1px;
-  background: #b1b3b7;
-  margin: 2rem 0;
+  background: var(--line);
+  margin: 2.5rem 0;
+}
+
+/* ---------- home intro: bio left, tall portrait right ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 40px;
+  align-items: start;
+}
+
+.intro h1 {
+  margin-top: 0;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.links {
+  margin-top: 24px;
+}
+
+/* ---------- blog list: title ....... date ---------- */
+.blog-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.blog-list li {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.blog-list li a {
+  flex: 0 1 auto;
+}
+
+.blog-list .date {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.blog-list .date::before {
+  content: "";
+  flex: 1;
+  min-width: 24px;
+  margin: 0 10px;
+  border-bottom: 1px dotted #c4c4c4;
+  transform: translateY(-0.3em);
+}
+
+/* ---------- blog post ---------- */
+.back {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.blog-post {
+  max-width: 680px;
+}
+
+.blog-post h1 {
+  margin-top: 24px;
+}
+
+/* ---------- experience timeline ---------- */
+.lede {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.timeline {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.timeline li {
+  position: relative;
+  padding: 24px 12px 0 0;
+  cursor: pointer;
+  outline: none;
+}
+
+/* the line, drawn across each entry so it runs continuously */
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #d6d6d6;
+}
+
+.timeline li:last-child::after {
+  right: auto;
+  width: 12px;
+}
+
+/* dot on the line */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--muted);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.timeline li.active::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.timeline .when {
+  font-size: 0.65rem;
+  white-space: nowrap;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.timeline h2 {
+  font-size: 0.9rem;
+  margin: 2px 0 0;
+  transition: color 0.15s ease;
+}
+
+.timeline li.active h2,
+.timeline li:focus-visible h2 {
+  color: var(--accent);
+}
+
+/* role and description live in the list but only show in the panel */
+.timeline li p {
+  display: none;
+}
+
+.timeline-detail,
+.gallery-detail {
+  max-width: 480px;
+  min-height: 9.5em;
+  margin: 32px auto 0;
+  text-align: center;
+}
+
+.timeline-detail .when,
+.gallery-detail .when {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.timeline-detail h3,
+.gallery-detail h3 {
+  margin: 2px 0 2px;
+  font-size: 1.1rem;
+}
+
+.timeline-detail .role,
+.gallery-detail .role {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.timeline-detail p,
+.gallery-detail p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .timeline { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
+  .timeline li:nth-child(3)::after { right: auto; width: 12px; }
+}
+
+/* ---------- project gallery ---------- */
+.gallery {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gallery li {
+  padding: 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.gallery li:hover,
+.gallery li:focus-visible {
+  border-color: #c4c4c4;
+}
+
+.gallery li.active {
+  border-color: var(--accent);
+}
+
+.gallery h2 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  transition: color 0.15s ease;
+}
+
+.gallery li.active h2 {
+  color: var(--accent);
+}
+
+.gallery .tag,
+.gallery-detail .tag {
+  display: block;
+  line-height: 1.5;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* full description, tech and links only show in the panel */
+.gallery .more {
+  display: none;
+}
+
+.gallery-detail .tag {
+  margin-bottom: 10px;
+}
+
+.gallery-detail .tech {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.gallery-detail .links {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  max-width: var(--col);
+  margin: 96px auto 32px;
+  padding: 0 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 720px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .intro-photo { order: -1; max-width: 220px; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.9rem; }
+  .blog-list li { flex-direction: column; }
+  .blog-list .date::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }
