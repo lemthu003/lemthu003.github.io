@@ -279,9 +279,31 @@ hr {
 .timeline-detail,
 .gallery-detail {
   max-width: 480px;
-  min-height: 9.5em;
+  min-height: 10.5em;
   margin: 32px auto 0;
   text-align: center;
+}
+
+/* Logo on the left, place name and role stacked beside it, the pair centered. */
+.timeline-detail .head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+  text-align: left;
+}
+
+.timeline-detail .head h3 { margin: 0; }
+.timeline-detail .head .role { margin: 0; }
+
+.timeline-detail .logo {
+  flex: none;
+  width: auto;
+  max-width: 80px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .timeline-detail .when,

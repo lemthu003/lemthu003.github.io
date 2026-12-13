@@ -30,42 +30,42 @@ layout: default
 <section class="experience" id="experience">
   <h2>Experience</h2>
   <ol class="timeline">
-    <li tabindex="0">
+    <li tabindex="0" data-logo="images/logos/utsw.png">
       <span class="when" data-full="Jun 2021 – Aug 2022">2021 – 2022</span>
       <h2>UT Southwestern Medical Center</h2>
       <p class="role">Research Assistant · STARS</p>
       <p>Computer vision and language models in radiology.</p>
     </li>
 
-    <li tabindex="0">
+    <li tabindex="0" data-logo="images/logos/stanford.png">
       <span class="when" data-full="Sep 2022 – Jun 2026">2022 – 2026</span>
       <h2>Stanford University</h2>
       <p class="role">B.S. &amp; M.S. Computer Science</p>
       <p>Met cool people, learned a lot.</p>
     </li>
 
-    <li tabindex="0">
+    <li tabindex="0" data-logo="images/logos/stanford-medicine.png">
       <span class="when" data-full="Apr 2023 – Sep 2024">2023 – 2024</span>
       <h2>Stanford School of Medicine</h2>
       <p class="role">Research Assistant · Cardiac MR Lab</p>
       <p>Segmented cardiac diffusion tensor images, worked on two ISMRM abstracts.</p>
     </li>
 
-    <li tabindex="0">
+    <li tabindex="0" data-logo="images/logos/stanford-hai.svg">
       <span class="when" data-full="Jun – Sep 2024">2024</span>
       <h2>Stanford HAI</h2>
       <p class="role">Research Assistant · CURIS</p>
       <p>Built an LLM tool to help review ethics statements as part of the HAI research grant application review</p>
     </li>
 
-    <li tabindex="0">
+    <li tabindex="0" data-logo="images/logos/inspirit-ai.png">
       <span class="when" data-full="Feb 2025 – Jun 2026">2025 – 2026</span>
       <h2>Inspirit AI</h2>
       <p class="role">AI Instructor</p>
       <p>Taught AI and coding to 300+ middle and high school students.</p>
     </li>
 
-    <li tabindex="0">
+    <li tabindex="0" data-logo="images/logos/tiktok.png">
       <span class="when" data-full="Jun 2026 – now">2026 – now</span>
       <h2>TikTok</h2>
       <p class="role">Machine Learning Engineer</p>
@@ -97,8 +97,11 @@ layout: default
     const [role, desc] = li.querySelectorAll('p');
     detail.innerHTML =
       '<span class="when">' + li.querySelector('.when').dataset.full + '</span>' +
-      '<h3>' + li.querySelector('h2').innerHTML + '</h3>' +
-      '<p class="role">' + role.innerHTML + '</p>' +
+      '<div class="head">' +
+        (li.dataset.logo ? '<img class="logo" src="' + li.dataset.logo + '" alt="">' : '') +
+        '<div><h3>' + li.querySelector('h2').innerHTML + '</h3>' +
+        '<p class="role">' + role.innerHTML + '</p></div>' +
+      '</div>' +
       '<p>' + desc.innerHTML + '</p>';
   };
   items.forEach((li) => {
