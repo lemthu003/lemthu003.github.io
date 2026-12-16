@@ -1,0 +1,111 @@
+\documentclass[12pt]{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath} % align* for lined-up equations
+
+\usepackage{hyperref}
+\usepackage{minted}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{etoc}
+\usepackage{float} % [H] keeps a figure exactly where it is written
+\usepackage{booktabs} % clean table rules: \toprule, \midrule, \bottomrule
+\usepackage{tabularx} % tables that stretch to the page width
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{minted}
+
+% ---- Code blocks with a language label ----
+% Write code like this and the box shows "C++" in its top-right corner:
+%   \begin{code}{cpp}
+%   int x = 5;
+%   \end{code}
+% The argument is the minted language name (cpp, python, java, ...).
+% \setcodelang{<minted name>}{<label to show>} sets the label; any language
+% not listed here just shows its minted name.
+\newcommand{\setcodelang}[2]{\expandafter\def\csname codelang@#1\endcsname{#2}}
+\newcommand{\codelangname}[1]{%
+  \ifcsname codelang@#1\endcsname\csname codelang@#1\endcsname\else#1\fi}
+\setcodelang{cpp}{C++}
+\setcodelang{c}{C}
+\setcodelang{python}{Python}
+\setcodelang{Python}{Python}
+\setcodelang{java}{Java}
+\setcodelang{javascript}{JavaScript}
+\setcodelang{js}{JavaScript}
+\setcodelang{bash}{Bash}
+
+\newtcblisting{code}[1]{%
+  listing engine=minted, minted language=#1, listing only,
+  minted options={autogobble, breaklines},
+  enhanced, colback=gray!4, colframe=gray!45, boxrule=0.4pt, arc=2pt,
+  left=6pt, right=6pt, top=6pt, bottom=4pt,
+  title=\codelangname{#1}, coltitle=white, fonttitle=\scriptsize\sffamily\bfseries,
+  attach boxed title to top right={xshift=-8pt, yshift=-\tcboxedtitleheight/2},
+  boxed title style={colback=gray!60, colframe=gray!60, boxrule=0pt, arc=1pt,
+                     left=3pt, right=3pt, top=1pt, bottom=1pt},
+}
+
+% ---- Personal notes ----
+% \begin{thunote} ... \end{thunote} prints a highlighted "Thu's note:" aside.
+\newtcolorbox{thunote}{%
+  enhanced, frame hidden, colback=orange!5, borderline west={2pt}{0pt}{orange!70!black},
+  sharp corners, left=8pt, right=6pt, top=4pt, bottom=4pt,
+  before upper={\textbf{Thu's note:}\ },
+}
+
+% \chaptertopics prints a mini table of contents for the current chapter:
+% every \section (lecture) and \subsection (topic) in it, with page numbers.
+\newcommand{\chaptertopics}{%
+  \begingroup
+  \etocsettocstyle{}{}% no extra "Contents" heading
+  \etocsetnexttocdepth{subsection}%
+  \etocsetlocaltop.toc{chapter}% cover the whole chapter, not just the section above
+  \localtableofcontents
+  \endgroup
+}
+
+\usepackage[letterpaper, margin=1.5in]{geometry}
+
+\newcommand{\mytitle}{Thu's Stanford Education}
+\title{\mytitle}
+\author{Thu Le}
+\date{December 2026}
+
+% Header and footer on every page
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\mytitle}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+% Chapter title pages use the "plain" style; give them the title too
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\mytitle}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+
+\titleformat{\chapter}{\normalfont\Huge\bfseries\raggedright}{\thechapter}{1em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{10pt}   % {left}{space above}{space below}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+
+\include{chapters/intro}
+\include{chapters/cs106b}
+
+
+% Uncomment once references.bib has entries and you \cite them
+% \bibliographystyle{plain}
+% \bibliography{references}
+\end{document}

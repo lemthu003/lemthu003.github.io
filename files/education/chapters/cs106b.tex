@@ -1,0 +1,268 @@
+% !TEX root = ../main.tex
+\chapter{CS 106B - Programming Abstractions}
+\section{About}
+CS 106B is Stanford's first required class of the CS core. It's Stanford's
+introductory CS class that goes over a good amount of the traditional 
+data structures and algorithms knowledge that most people should know about.
+It's taught using C++, which is a different language compared to CS 106A's Python.
+
+\textbf{Prerequisites:} CS 106A
+
+\begin{thunote}
+I think it's one of the more important classes to do well, as the
+content here is something you will see repeatedly throughout other classes.
+If you can do well in this class, you can code.
+\end{thunote}
+
+
+\section{Topics}
+% Filled in automatically from the \section and \subsection headings below.
+\chaptertopics
+
+\section{Lecture 1: Getting Started in C++}
+\subsection{Variables and Types}
+
+In mathematics, we learn that a variable is basically a name for a placeholder,
+which refers to some type of value, like $x = 6.7$.
+
+In programming, it's the same idea. We can think of a variable as a name that 
+refers to some type of value. How variables work changes depending on what programming language
+we're using.
+
+Python, which is used in CS 106A, is a \textbf{dynamically typed} language.
+When we declare a Python variable, we create a pointer object that just points to a value
+in memory. Because of this, the variable (1) doesn't need a variable type and (2) we
+can change what the variable actually points to. 
+
+\begin{code}{Python}
+    # We don't have to declare variable types in Python
+    foo = 5
+    foo = "five"
+    foo = True
+\end{code}
+
+C++, which is used in CS 106B, is a \textbf{statically typed} language.
+Every variable must be declared with a type, which cannot change.
+In C++, a variable isn't a pointer to a value in memory; it \emph{is} the value,
+stored in its own box of memory that's exactly the right size for its type.
+
+So when we say \mintinline{cpp}|double x = 6.7;| in C++, the computer sets aside
+a box of memory big enough to hold a \texttt{double} (8 bytes), names that box
+\texttt{x}, and puts the value $6.7$ directly inside it.
+
+% Memory diagram: Python-style "name points at a value" vs C++ "the variable is the box".
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    mem/.style={draw, rounded corners=2pt, fill=gray!8, minimum height=2.6cm, minimum width=2.4cm},
+    val/.style={draw, thick, minimum width=1.3cm, minimum height=0.75cm, fill=white, font=\ttfamily},
+    varname/.style={font=\ttfamily\bfseries},
+    note/.style={font=\footnotesize\itshape, text=black!70},
+    ptr/.style={-{Stealth[length=2.2mm]}, thick},
+  ]
+  % ---- Left: Python ----
+  \node[font=\bfseries] (ptitle) at (0,2.35) {Python: \texttt{x = 6.7}};
+  \node[varname] (px) at (-1.6,0.4) {x};
+  \node[mem] (pmem) at (0.7,0) {};
+  \node[note, anchor=south] at (pmem.north) {memory elsewhere};
+  \node[val] (pval) at (0.7,-0.2) {6.7};
+  \draw[ptr] (px.east) to[out=0, in=180] (pval.west);
+  \node[note, align=center, anchor=north] at (-0.4,-1.6) {\texttt{x} is a name that\\points to the value};
+
+  % ---- Right: C++ ----
+  \node[font=\bfseries] (ctitle) at (5.6,2.35) {C++: \texttt{double x = 6.7;}};
+  \node[val, minimum width=1.8cm, minimum height=1cm] (cval) at (5.6,0.1) {6.7};
+  \node[varname, below=2pt of cval] (clabel) {double x};
+  \draw[decorate, decoration={brace, amplitude=4pt}]
+    (cval.north west) -- (cval.north east)
+    node[midway, above=5pt, note] {8 bytes of memory};
+  \node[note, align=center, anchor=north] at (5.6,-1.6) {\texttt{x} \emph{is} the box:\\the value lives right in it};
+
+  % divider
+  \draw[dashed, black!40] (3.05,-2.4) -- (3.05,2.6);
+\end{tikzpicture}
+\caption{What \texttt{x = 6.7} does in memory. In C++ a variable is not a pointer to a value
+somewhere else; it is a typed box that holds the value itself.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{} l >{\raggedright\arraybackslash}X l l @{}}
+\toprule
+\textbf{Type} & \textbf{What it holds} & \textbf{Example} & \textbf{Size} \\
+\midrule
+\texttt{int}       & A whole number                                  & \texttt{42}, \texttt{-7}     & 4 bytes \\
+\texttt{long long} & A whole number with a much bigger range         & \texttt{9000000000}          & 8 bytes \\
+\texttt{double}    & A number with a decimal point                   & \texttt{6.7}                 & 8 bytes \\
+\texttt{float}     & A less precise decimal (106B mostly uses \texttt{double}) & \texttt{6.7f}      & 4 bytes \\
+\texttt{bool}      & \texttt{true} or \texttt{false}                 & \texttt{true}                & 1 byte \\
+\texttt{char}      & A single character, in \emph{single} quotes     & \texttt{\textquotesingle a\textquotesingle}                 & 1 byte \\
+\texttt{string}    & Text, in \emph{double} quotes; needs \texttt{\#include <string>} & \texttt{"hello"} & varies \\
+\texttt{void}      & Nothing: the return type of a function that returns no value & ---         & --- \\
+\bottomrule
+\end{tabularx}
+\caption{Common C++ data types. Sizes are typical; they can vary by computer.}
+\end{table}
+
+\subsection{Functions}
+\textbf{Functions} optionally take in parameters, perform a calculation, and then optionally return a value.
+In C++, the first word of a function is the type of value it returns, and every parameter has a type too.
+
+\begin{itemize}
+    \item \textbf{Takes input, returns output:} takes two numbers \texttt{a} and \texttt{b}, returns \texttt{a + b}.
+
+    \mintinline{cpp}|int add(int a, int b)|
+
+    \item \textbf{No input, no output:} prints out ``Hello, world!''.
+
+    \mintinline{cpp}|void printHello()|
+
+    \item \textbf{Takes input, no output:} takes a name and prints ``Hello, \textless name\textgreater''.
+
+    \mintinline{cpp}|void greet(string name)|
+\end{itemize}
+
+A function that doesn't return anything has the return type \texttt{void}.
+
+\subsection{The main Function}
+Code executes sequentially, starting from the top down to the bottom.
+It can generally be thought of as a list of instructions in a language
+that can be converted into what a computer can understand.
+
+C++ programs actually first begin execution in a function called \texttt{main} with the signature:
+\begin{code}{cpp}
+int main() {
+    // write code here
+    return 0;
+}
+\end{code}
+
+Note that C++ wants curly braces \texttt{\{ \}} around blocks of code, and every statement ends with a semicolon \texttt{;}.
+We can also write single-line (\texttt{//}) and multi-line (\texttt{/* ... */}) comments to describe our code
+without the compiler running them as code.
+
+\begin{code}{cpp}
+/*
+See the function 'areaOfCircle' takes in a parameter (r)
+and returns the area of a circle that had a radius r.
+
+Note that the return type of the function is a double. 
+*/
+
+double areaOfCircle(double r); // forward declaration
+
+double areaOfCircle(double r) {
+    double pi = 3.1415;
+    return pi * r * r;
+}
+
+int main() { 
+    cout << "Hello, world!" << endl;
+    cout << areaOfCircle(6.7) << endl;
+    return 0;
+}
+\end{code} 
+
+\subsection{Forward Declarations}
+The C++ compiler reads code from top to bottom, so you can't call a function before it has been
+defined. \textbf{Forward declarations} are statements that tell the compiler about an upcoming function.
+It's just a way to declare, ``hey, we're going to use a function called this, make sure to not be
+alarmed if you don't know what it means!''
+
+A forward declaration is the first line of the function with a semicolon instead of a body:
+\texttt{<return type> <function name>(<parameters>);}
+For example, \mintinline{cpp}|double areaOfCircle(double r);| in the code above.
+
+\subsection{Lecture Summary}
+\begin{itemize}
+    \item Variables store values, and in C++ every variable needs a type.
+    \item Common types: \texttt{int} (whole number), \texttt{double} (number with a decimal point),
+          \texttt{bool} (\texttt{true} or \texttt{false}), \texttt{char} (a single character),
+          \texttt{string} (text).
+    \item Functions take input and return output.
+    \item The program starts running at the \texttt{main} function, then runs top to bottom.
+    \item Forward declarations tell the compiler that we will define a function later.
+\end{itemize}
+
+\section{Lecture 2: Recursion}
+\subsection{Recursion}
+
+\begin{thunote}
+Recursion is the most difficult concept that students struggle with in CS 106B.
+\end{thunote}
+
+Recursion is the idea of solving a big problem by recursively breaking
+it down into smaller problems.
+
+It's best to think of recursion requiring two things:
+\begin{itemize}
+    \item \textbf{base case} - the smallest problem we know the direct answer to
+    \item \textbf{recursive step} - a slightly smaller problem from the current problem
+\end{itemize}
+
+The idea is to start at a large problem, repeatedly break it into a smaller problem (by recursive step), until
+we have the base case.
+
+
+
+\subsection{Factorials with recursion}
+
+In mathematics, there is an operator called a factorial, written with the ``!'' sign.
+Basically, $n! = n \times (n-1) \times (n-2) \times \dots \times 1$, or formally,
+\[
+  n! = \prod_{i=1}^{n} i
+\]
+
+We define $0! = 1$ and $1! = 1$. Then
+$2! = 2 \times 1 = 2$, $3! = 3 \times 2 \times 1 = 6$, and $4! = 4 \times 3 \times 2 \times 1 = 24$.
+
+We know that $5! = 5 \times 4 \times 3 \times 2 \times 1$. Note that $4 \times 3 \times 2 \times 1 = 4! = 24$.
+So really, we can say that $5! = 5 \times 4!$. See that this holds true for $4! = 4 \times 3!$ too.
+So we can generalize this to
+\[
+  n! = \begin{cases}
+    1 & \text{if } n = 0 \quad \text{(base case)}\\
+    n \times (n-1)! & \text{otherwise} \quad \text{(recursive case)}
+  \end{cases}
+\]
+
+\paragraph{Top down.} To solve $5!$, we keep breaking it into a smaller factorial until we hit the base case:
+\begin{align*}
+  5! &= 5 \times 4! \\
+  4! &= 4 \times 3! \\
+  3! &= 3 \times 2! \\
+  2! &= 2 \times 1! \\
+  1! &= 1 \quad \text{(base case)}
+\end{align*}
+Then the answers travel back up:
+\begin{align*}
+  2! &= 2 \times 1 = 2 \\
+  3! &= 3 \times 2 = 6 \\
+  4! &= 4 \times 6 = 24 \\
+  5! &= 5 \times 24 = 120
+\end{align*}
+
+Writing it in code is a bit harder.
+
+\begin{code}{cpp}
+    // top down
+    int factorial(int n) {
+        if (n <= 1) {      // base case: 0! = 1! = 1
+            return 1;
+        }
+        return n * factorial(n - 1);   // recursive case
+    }
+
+    int main() {
+        cout << factorial(5) << endl;
+    }
+\end{code}
+
+\subsection{Lesson Summary}
+\begin{itemize}
+    \item recursion is breaking a big problem down into smaller steps
+    \item the base case is the smallest problem in recursion
+    \item the recursive step is the step that breaks the larger problem into a slightly smaller problem, down to the base case
+\end{itemize}
