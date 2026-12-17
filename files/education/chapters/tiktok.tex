@@ -1,0 +1,34 @@
+% !TEX root = ../main.tex
+\chapter{TikTok}
+\section{About}
+\section{Topics}
+\chaptertopics
+\section{Interviewing - Coding}
+\section{Interviewing - ML Foundations}
+\section{Interviewing - ML Coding}
+\section{Interviewing - ML System Design}
+\section{Broad Overview of Recommendation Systems}
+\begin{thunote}
+    To preface this, I won't be going too much into detail
+    at TikTok, as it is internal/confidential information 
+    that I probably shouldn't disclose.
+
+    Most of the content I'll cover is stuff that is publically
+    facing for most RecSys industry and research knowledge.
+\end{thunote}
+
+Recommendation systems are systems in which social media
+platforms recommend you content based on a variety of 
+implict and explicit signals and features. 
+
+We have a population of users, U, and a pool of content or items, I.
+Recommendation systems are designed to learn UxI relationships 
+and recommend the best items to users to maximize a variety of business signals.
+
+Generally, recsys takes the format of 
+\begin{enumerate}
+    \item Candidate generation - narrow the entire set of items to a subset of items relevant to user's interest
+    \item Ranking - use a variety of models/stages to rank top items according to business needs
+    \item Re-ranking - re-rank rooms for content diversity
+\end{enumerate}
+

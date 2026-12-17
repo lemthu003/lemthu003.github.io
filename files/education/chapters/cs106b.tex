@@ -244,7 +244,9 @@ Then the answers travel back up:
   5! &= 5 \times 24 = 120
 \end{align*}
 
-Writing it in code is a bit harder.
+Writing it in code is a bit harder. We can follow a format
+of "if it is base case, solve. Else, break it down using 
+the recursive step."
 
 \begin{code}{cpp}
     // top down
@@ -260,9 +262,270 @@ Writing it in code is a bit harder.
     }
 \end{code}
 
+Suppose we have a function that sums the digits
+in a number. We can write it in a very normal way:
+
+\begin{code}{cpp} 
+    // normal way 
+    int sumOfDigits(int n) {
+        int sum = 0;
+        while(n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum
+    }
+
+    // recursive way
+    int sumOfDigits_r(int n) {
+        if(n < 10) {
+            return n
+        }
+        else {
+            return sumOfDigits_r(n/10) + (n % 10);
+        }
+    }
+
+\end{code}
+
 \subsection{Lesson Summary}
 \begin{itemize}
     \item recursion is breaking a big problem down into smaller steps
     \item the base case is the smallest problem in recursion
     \item the recursive step is the step that breaks the larger problem into a slightly smaller problem, down to the base case
 \end{itemize}
+
+
+\section{Lecture 3: Containers Part I}
+\subsection{Parameters are passed by value in C++}
+When we work with functions that take in parameter inputs, the
+parameters are passed by a value as opposed to a reference in C++.
+
+In other words, a function gets a copy of the value
+as opposed to the actual variable itself. 
+
+\begin{code}{cpp} 
+    void changeName(string name) {
+        name = "Alice"
+    }
+    int main() {
+        string name = "Bob"
+        cout << name << endl;  // "Bob"
+        // a local copy of name is created, and set to Alice
+        // which is then destroyed after the function finishes
+        changeName(name)       
+        cout << name << endl;  // "Bob"
+    }
+\end{code}
+
+We can change this behavior by appending the ampersand \texttt{\&} 
+after the variable type, which marks the parameter to pass by 
+reference as opposed to value. Meaning, we can actually change the variable passed as a parameter
+instead of a local copy. 
+
+\begin{code}{cpp} 
+    void changeName(string& name) {
+        name = "Alice";
+    }
+    int main() {
+        string name = "Bob";
+        cout << name << endl;  // "Bob"
+        // a local copy of name is created, and set to Alice
+        // which is then destroyed after the function finishes
+        changeName(name);       
+        cout << name << endl;  // "Alice"
+    }
+\end{code}
+
+
+\subsection{C++ strings are actual strings, not pointers}
+In Python, Java, and JavaScript, string variables are
+really pointers to the strings, and are therefore immutable.
+
+In C++, the strings themselves are actual strings. So 
+they are mutable.   
+
+\begin{code}{python}
+    # strings are immutable in python
+    my_string_ptr = "Rat"  # We create a ptr->memory that holds Rat
+    my_string_ptr = "Dog"  # We delete Rat, create a new Dog value, and rewire the ptr
+\end{code}
+
+\begin{code}{cpp}
+    // we can mutate strings in c++
+    string my_string = "Rat";
+    my_string[0] = 'c';
+    cout << my_string << endl; // "cat"
+\end{code}
+
+Generally, pass by reference (use \&) as it is faster. 
+Passing by value means we have to make a new copy of the parameter.
+
+We can add \texttt{const} before the return type to pass by reference
+but not allow changes to the parameter's actual value. This lets us'
+pass by reference (be speedy) while keeping the value constant (don't change it!)
+
+\subsection{Collection Classes}
+Collection classes are data structures that we can use to organize
+and collect data. 
+
+Note: I will use the standard library versions, but Stanford uses
+its own library so it is easier for students to learn sometimes.
+\begin{code}{cpp}
+    #include vector
+
+    int main() {
+        std::vector<int> v = {1, 2, 3}; 
+        v.push_back(4);
+        v[0] = 0;
+        return 0;
+    }
+\end{code}
+
+
+\section{Lecture 4: Collections Part II}
+
+\subsection{Sets}
+A set stores a collection of \textbf{distinct} elements. Adding something
+that's already there does nothing, and so does removing something that isn't there.
+
+\begin{code}{cpp}
+    #include <iostream>
+    #include <set>
+
+    int main() {
+        std::set<int> values = {137, 106, 42};
+
+        values.insert(271);   // add 271
+        values.insert(271);   // already there, has no effect
+        values.erase(106);    // remove 106
+        values.erase(103);    // not there, has no effect
+
+        // check if we've seen something before
+        if (values.contains(137)) {   // C++20 (else .count)
+            std::cout << "<(^_^)>" << std::endl;
+        }
+
+        // loop in sorted order: 42, 137, 271
+        for (int value : values) {
+            std::cout << value << std::endl;
+        }
+        return 0;
+    }
+\end{code}
+
+\begin{thunote}
+\texttt{std::set} keeps its elements \textbf{sorted}. If you don't need
+the order, \texttt{std::unordered\_set} (from \texttt{<unordered\_set>})
+works the same way and is usually faster.
+\end{thunote}
+
+\subsection{Maps}
+A map stores key/value pairs: each key is associated with a value, and given a key
+we can look up its value. It's like a \texttt{dict} in Python.
+
+\begin{code}{cpp}
+    #include <iostream>
+    #include <map>
+    #include <string>
+
+    int main() {
+        std::map<std::string, int> heights;
+        heights["Serbia"] = 153;
+        heights["UAE"] = 360;
+        heights["Chile"] = 300;
+        heights["UAE"] = 828;     // overwrites the old value
+
+        std::cout << heights["Chile"] << std::endl;   // 300
+
+        // loop over every key/value pair (sorted by key)
+        for (const auto& [country, height] : heights) {
+            std::cout << country << ": " << height << std::endl;
+        }
+
+        // check if a key exists
+        if (heights.contains("Mali")) {   // C++20 (else .count)
+            std::cout << "BCEAO" << std::endl;
+        }
+        return 0;
+    }
+\end{code}
+
+\begin{thunote}
+\texttt{auto} tells the compiler to figure out the type for us. Here
+each element is a \texttt{std::pair<const std::string, int>}, and
+\texttt{[country, height]} unpacks the pair into two names. The
+\texttt{const auto\&} means we don't copy each pair and can't change it.
+\end{thunote}
+
+\subsection{Map Autoinsertion}
+If you look up a key with square brackets and it \textbf{doesn't exist yet},
+the map adds it with a default value and returns that value.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{} ll @{}}
+\toprule
+\textbf{Value type} & \textbf{Default} \\
+\midrule
+\texttt{int} & \texttt{0} \\
+\texttt{double} & \texttt{0.0} \\
+\texttt{bool} & \texttt{false} \\
+\texttt{char} & \texttt{\textquotesingle\textbackslash 0\textquotesingle} (the null character) \\
+\texttt{std::string} & \texttt{""} \\
+any container & an empty container of that type \\
+\bottomrule
+\end{tabular}
+\caption{Default values the map inserts for a missing key.}
+\end{table}
+
+This makes counting easy, because a new key starts at 0:
+
+\begin{code}{cpp}
+    #include <iostream>
+    #include <map>
+    #include <string>
+
+    int main() {
+        std::map<std::string, int> freqMap;
+        std::string text;
+        while (std::getline(std::cin, text)) {
+            // a new text is inserted with value 0
+            std::cout << "Seen: " << freqMap[text] << std::endl;
+            freqMap[text]++;
+        }
+        return 0;
+    }
+\end{code}
+
+It also works when the values are containers. A new key gets an empty set,
+so we can insert into it right away:
+
+\begin{code}{cpp}
+    #include <map>
+    #include <set>
+    #include <string>
+    #include <vector>
+
+    int main() {
+        std::vector<std::string> words = {"first", "initial"};
+        std::map<char, std::set<std::string>> wordsByFirstLetter;
+
+        for (const std::string& word : words) {
+            // a new letter starts with an empty set
+            wordsByFirstLetter[word[0]].insert(word);
+        }
+        // 'f' -> {"first"}
+        // 'i' -> {"initial"}
+        return 0;
+    }
+\end{code}
+
+\begin{thunote}
+Autoinsertion only happens with \texttt{[]}. If you just want to check
+whether a key is there, use \texttt{contains}, which doesn't add anything.
+\texttt{map.at(key)} reads a value too, but throws an error if the key is missing.
+\end{thunote}
+
+Hello
+

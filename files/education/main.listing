@@ -1,11 +1,17 @@
-    // top down
-    int factorial(int n) {
-        if (n <= 1) {      // base case: 0! = 1! = 1
-            return 1;
-        }
-        return n * factorial(n - 1);   // recursive case
-    }
+    #include <map>
+    #include <set>
+    #include <string>
+    #include <vector>
 
     int main() {
-        cout << factorial(5) << endl;
+        std::vector<std::string> words = {"first", "initial"};
+        std::map<char, std::set<std::string>> wordsByFirstLetter;
+
+        for (const std::string& word : words) {
+            // a new letter starts with an empty set
+            wordsByFirstLetter[word[0]].insert(word);
+        }
+        // 'f' -> {"first"}
+        // 'i' -> {"initial"}
+        return 0;
     }
